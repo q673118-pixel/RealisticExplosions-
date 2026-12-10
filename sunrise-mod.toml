@@ -1,6 +1,6 @@
 id = "realistic_explosions"
 name = "Realistic Explosions"
-version = "0.1.0"
-description = "Client-side visual resource mod for Minecraft Java 26.3 on Starling."
+version = "0.2.0"
+description = "Client-side animated explosion and smoke particle visuals for Minecraft Java 26.3 on Starling."
 authors = ["q673118-pixel"]
 side = "client"

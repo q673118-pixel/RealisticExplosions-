@@ -1,4 +1,4 @@
-name: Validate Sunrise mod
+name: Build RealisticExplosions
 
 on:
   push:
@@ -12,20 +12,37 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate particle textures
+        run: python tools/generate_particles.py
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-
-      - name: Install Sunrise mod tool
-        run: cargo install --locked --git https://github.com/sunrise-org/sunrise cargo-sunrise-mod
-
+      - name: Install pinned Sunrise mod tool
+        run: cargo install --locked --git https://github.com/sunrise-org/sunrise --rev 074eb1d37aa7eb844faea57a2f95d7675dae6e24 cargo-sunrise-mod
       - name: Show tool version
         run: cargo sunrise-mod --version
-
-      - name: Validate mod package
+      - name: Validate package
         run: cargo sunrise-mod check
+      - name: Build .smod
+        run: cargo sunrise-mod build
+      - name: Verify package archive
+        shell: bash
+        run: |
+          test -s target/sunrise-mod/realistic_explosions.smod
+          unzip -t target/sunrise-mod/realistic_explosions.smod
+          unzip -l target/sunrise-mod/realistic_explosions.smod
+      - name: Upload .smod
+        uses: actions/upload-artifact@v4
+        with:
+          name: realistic-explosions-smod
+          path: target/sunrise-mod/realistic_explosions.smod
+          if-no-files-found: error
+          retention-days: 30
