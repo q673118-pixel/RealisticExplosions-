@@ -1,0 +1,31 @@
+name: Validate Sunrise mod
+
+on:
+  push:
+    branches:
+      - main
+      - implementation/**
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Sunrise mod tool
+        run: cargo install --locked --git https://github.com/sunrise-org/sunrise cargo-sunrise-mod
+
+      - name: Show tool version
+        run: cargo sunrise-mod --version
+
+      - name: Validate mod package
+        run: cargo sunrise-mod check
