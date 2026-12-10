@@ -58,7 +58,7 @@ def explosion_frame(frame: int) -> bytearray:
             else:
                 red, green, blue = 245 - 55 * t, 90 - 50 * t, 18
             i = (y * SIZE + x) * 4
-            pixels[i:i + 4] = bytes((int(red * (.86 + flicker)), int(green * (.86 + flicker)), int(blue * (.86 + flicker)), int(255 * max(0, min(1, alpha + heat * .15)))))
+            pixels[i:i + 4] = bytes((max(0, min(255, int(red * (.86 + flicker)))), max(0, min(255, int(green * (.86 + flicker)))), max(0, min(255, int(blue * (.86 + flicker)))), int(255 * max(0, min(1, alpha + heat * .15)))))
     return pixels
 
 def smoke_frame(frame: int) -> bytearray:
